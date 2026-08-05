@@ -1,0 +1,13 @@
+<resources>
+    <color name="primary">#006A63</color>
+    <color name="primary_container">#4DB6AC</color>
+    <color name="secondary">#AB2C5D</color>
+    <color name="secondary_container">#FFD9E1</color>
+    <color name="surface">#F3FAFF</color>
+    <color name="surface_low">#E6F6FF</color>
+    <color name="surface_high">#D5ECF8</color>
+    <color name="on_surface">#071E27</color>
+    <color name="on_surface_variant">#3D4947</color>
+    <color name="outline">#6D7A77</color>
+    <color name="white">#FFFFFF</color>
+</resources>

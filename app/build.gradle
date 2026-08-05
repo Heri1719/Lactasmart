@@ -1,0 +1,36 @@
+plugins {
+    id "com.android.application"
+}
+
+import java.util.Properties
+
+def localProps = new Properties()
+def localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def googleWebClientId = localProps.getProperty("googleWebClientId", "")
+def apiBaseUrl = localProps.getProperty("apiBaseUrl", "http://10.0.2.2:3100/api")
+
+android {
+    namespace "com.lactasmart.ai"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.lactasmart.ai"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        buildConfigField "String", "GOOGLE_WEB_CLIENT_ID", "\"${googleWebClientId}\""
+        buildConfigField "String", "API_BASE_URL", "\"${apiBaseUrl}\""
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation "com.google.android.gms:play-services-auth:21.2.0"
+}

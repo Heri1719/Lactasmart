@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>LactaSmart AI - Activity Logging</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#006a63",
+                        "on-background": "#071e27",
+                        "surface-container-highest": "#cfe6f2",
+                        "surface-dim": "#c7dde9",
+                        "on-primary-fixed": "#00201d",
+                        "inverse-surface": "#1e333c",
+                        "outline": "#6d7a77",
+                        "surface-container": "#dbf1fe",
+                        "tertiary-fixed": "#ebdcff",
+                        "on-tertiary-fixed": "#270058",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#dff4ff",
+                        "surface-bright": "#f3faff",
+                        "surface-container-high": "#d5ecf8",
+                        "secondary-container": "#fd6c9c",
+                        "on-surface": "#071e27",
+                        "inverse-primary": "#71d7cd",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#3f001b",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#cfe6f2",
+                        "tertiary-fixed-dim": "#d4bbff",
+                        "secondary-fixed-dim": "#ffb1c5",
+                        "tertiary": "#6d4ea2",
+                        "secondary-fixed": "#ffd9e1",
+                        "on-secondary-fixed-variant": "#8b0e45",
+                        "surface": "#f3faff",
+                        "surface-tint": "#006a63",
+                        "error": "#ba1a1a",
+                        "secondary": "#ab2c5d",
+                        "on-surface-variant": "#3d4947",
+                        "tertiary-container": "#b796f1",
+                        "on-tertiary-fixed-variant": "#543589",
+                        "primary-container": "#4db6ac",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#71d7cd",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#8ef4e9",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#6e0034",
+                        "on-tertiary-container": "#49297d",
+                        "on-primary-fixed-variant": "#00504a",
+                        "on-primary-container": "#00433f",
+                        "outline-variant": "#bdc9c6",
+                        "surface-container-low": "#e6f6ff",
+                        "background": "#f3faff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "container-padding": "20px",
+                        "gutter": "12px",
+                        "2xl": "48px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Work Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-sm": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Work Sans"],
+                        "body-md": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .tap-highlight-transparent { -webkit-tap-highlight-color: transparent; }
+        .glass-card { background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(10px); }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 24px;
+            width: 24px;
+            border-radius: 50%;
+            background: #006a63;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(0, 106, 99, 0.2);
+            border: 2px solid white;
+        }
+        .reason-chip.active {
+            background-color: #006a63;
+            color: white;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container min-h-screen pb-32">
+<!-- Top Navigation Header -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high border-2 border-primary/20">
+<img alt="Mother's Profile" class="w-full h-full object-cover" data-alt="A warm, high-quality close-up portrait of a young mother with a soft smile, set against a bright, airy background with natural sunlight. The image uses a gentle color palette of soft teals and warm creams, reflecting a nurturing and professional aesthetic. The lighting is bright and modern, consistent with a clean UI design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvBtYH63MfJTN5uTrcN2UOx8q5GeCf98bNGRuod7WieCexxmQUBbYMEM0jJfmIfo2q3vZuPJUGq0hUaRw7onYozfsj0DI02gPQ3mxRso3O2ujN1WDOu7w7R6ev0a01fRwhQ5AVJ5zClStEkr79sBsa5Wc7iwP9KtXWsoXskSsFZ-ddegv1Qm2VsiWi1RywODuTjmpz8H89G6n2n_ifxo1qVSZeY6AN-qoIO-qoxINFYPl1mWIKolwXC0a8V5qmLLcYI-rDE_vJuiSx"/>
+</div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">LactaSmart AI</h1>
+</div>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-container-padding max-w-lg mx-auto">
+<div class="mb-lg">
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-primary mb-xs">Log Activity</h2>
+<p class="text-body-sm text-on-surface-variant">Quick entry for your breastfeeding journey.</p>
+</div>
+<section class="space-y-md">
+<!-- Activity Toggle -->
+<div class="bg-surface-container-low p-sm rounded-xl flex gap-sm">
+<button class="flex-1 py-3 px-4 rounded-lg flex items-center justify-center gap-sm transition-all duration-300 bg-primary text-on-primary shadow-sm" id="nursingBtn" onclick="toggleActivity('nursing')">
+<span class="material-symbols-outlined text-[20px]" data-icon="child_care">child_care</span>
+<span class="font-label-md text-label-md">Nursing</span>
+</button>
+<button class="flex-1 py-3 px-4 rounded-lg flex items-center justify-center gap-sm transition-all duration-300 text-on-surface-variant hover:bg-white/50" id="pumpingBtn" onclick="toggleActivity('pumping')">
+<span class="material-symbols-outlined text-[20px]" data-icon="water_drop">water_drop</span>
+<span class="font-label-md text-label-md">Pumping</span>
+</button>
+</div>
+<!-- Time & Volume Card -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-[#F2E9D0] shadow-[0px_4px_12px_rgba(77,182,172,0.08)]">
+<div class="grid grid-cols-2 gap-md">
+<div class="space-y-xs">
+<label class="text-label-md font-label-md text-primary">Start Time</label>
+<div class="relative bg-surface-container-low rounded-lg px-3 py-2 flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="schedule">schedule</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-full p-0" id="startTime" type="time"/>
+</div>
+</div>
+<div class="space-y-xs hidden" id="volumeInputContainer">
+<label class="text-label-md font-label-md text-primary">Volume (oz)</label>
+<div class="relative bg-surface-container-low rounded-lg px-3 py-2 flex items-center gap-sm">
+<span class="material-symbols-outlined text-outline text-[18px]" data-icon="analytics">analytics</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-full p-0" placeholder="0.0" step="0.5" type="number"/>
+</div>
+</div>
+<div class="space-y-xs" id="sideInputContainer">
+<label class="text-label-md font-label-md text-primary">Active Side</label>
+<div class="flex bg-surface-container-low rounded-lg p-1">
+<button class="flex-1 text-label-md py-1 rounded-md bg-white shadow-sm text-primary">Left</button>
+<button class="flex-1 text-label-md py-1 rounded-md text-outline">Both</button>
+<button class="flex-1 text-label-md py-1 rounded-md text-outline">Right</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Duration Slider -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-[#F2E9D0] shadow-[0px_4px_12px_rgba(77,182,172,0.08)] space-y-md">
+<div class="flex justify-between items-center">
+<label class="text-label-md font-label-md text-primary uppercase tracking-wider">Duration</label>
+<span class="text-headline-md font-headline-md text-secondary" id="durationValue">15 min</span>
+</div>
+<div class="relative pt-2">
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary" id="durationSlider" max="60" min="1" type="range" value="15"/>
+<div class="flex justify-between mt-2 text-label-sm text-outline-variant">
+<span>1m</span>
+<span>30m</span>
+<span>60m</span>
+</div>
+</div>
+</div>
+<!-- Missed Session Toggle -->
+<div class="space-y-sm">
+<div class="flex items-center justify-between p-md bg-surface-container-lowest rounded-xl border border-[#F2E9D0]">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-secondary" data-icon="event_busy">event_busy</span>
+<span class="text-body-md font-medium">Missed Session?</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" onchange="toggleMissedReasons(this)" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Reason Chips -->
+<div class="hidden animate-in fade-in slide-in-from-top-2 duration-300 grid grid-cols-2 gap-sm" id="missedReasons">
+<button class="reason-chip flex items-center justify-center p-sm rounded-lg bg-surface-container-high text-body-sm transition-all border border-transparent hover:border-primary/20" onclick="this.classList.toggle('active')">Work</button>
+<button class="reason-chip flex items-center justify-center p-sm rounded-lg bg-surface-container-high text-body-sm transition-all border border-transparent hover:border-primary/20" onclick="this.classList.toggle('active')">Fatigue</button>
+<button class="reason-chip flex items-center justify-center p-sm rounded-lg bg-surface-container-high text-body-sm transition-all border border-transparent hover:border-primary/20" onclick="this.classList.toggle('active')">No Space</button>
+<button class="reason-chip flex items-center justify-center p-sm rounded-lg bg-surface-container-high text-body-sm transition-all border border-transparent hover:border-primary/20" onclick="this.classList.toggle('active')">Baby Refused</button>
+</div>
+</div>
+<!-- Save Button -->
+<button class="w-full bg-primary text-on-primary h-14 rounded-2xl flex items-center justify-center gap-sm font-headline-md shadow-[0px_8px_16px_rgba(0,106,99,0.2)] active:scale-95 transition-all mt-xl">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                Save Log
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest dark:bg-surface-container-low rounded-t-xl shadow-[0px_-4px_12px_rgba(77,182,172,0.08)]">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-primary-container/10 transition-colors tap-highlight-transparent active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="home_health">home_health</span>
+<span class="text-label-md font-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-primary-container/10 transition-colors tap-highlight-transparent active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-md font-label-md">Schedule</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container/20 text-primary dark:text-primary-fixed-dim rounded-full px-4 py-1 hover:bg-primary-container/10 transition-colors tap-highlight-transparent active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="text-label-md font-label-md">Logs</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-primary-container/10 transition-colors tap-highlight-transparent active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="text-label-md font-label-md">Education</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-primary-container/10 transition-colors tap-highlight-transparent active:scale-90 transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        // Set default time to current
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            const timeStr = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('startTime').value = timeStr;
+        });
+
+        // Duration Slider logic
+        const slider = document.getElementById('durationSlider');
+        const output = document.getElementById('durationValue');
+        slider.oninput = function() {
+            output.innerHTML = this.value + " min";
+        }
+
+        // Toggle Nursing vs Pumping
+        function toggleActivity(type) {
+            const nBtn = document.getElementById('nursingBtn');
+            const pBtn = document.getElementById('pumpingBtn');
+            const volumeContainer = document.getElementById('volumeInputContainer');
+            const sideContainer = document.getElementById('sideInputContainer');
+
+            if (type === 'nursing') {
+                nBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+                nBtn.classList.remove('text-on-surface-variant', 'hover:bg-white/50');
+                pBtn.classList.add('text-on-surface-variant', 'hover:bg-white/50');
+                pBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+                volumeContainer.classList.add('hidden');
+                sideContainer.classList.remove('hidden');
+            } else {
+                pBtn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+                pBtn.classList.remove('text-on-surface-variant', 'hover:bg-white/50');
+                nBtn.classList.add('text-on-surface-variant', 'hover:bg-white/50');
+                nBtn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+                volumeContainer.classList.remove('hidden');
+                sideContainer.classList.add('hidden');
+            }
+        }
+
+        // Toggle Missed Reasons
+        function toggleMissedReasons(checkbox) {
+            const reasons = document.getElementById('missedReasons');
+            if (checkbox.checked) {
+                reasons.classList.remove('hidden');
+            } else {
+                reasons.classList.add('hidden');
+                // Clear active reasons if toggled off
+                document.querySelectorAll('.reason-chip').forEach(chip => chip.classList.remove('active'));
+            }
+        }
+    </script>
+</body></html>

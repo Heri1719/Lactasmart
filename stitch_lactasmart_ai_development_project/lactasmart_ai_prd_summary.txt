@@ -1,0 +1,31 @@
+# LactaSmart-AI Product Requirements Summary
+
+## Overview
+LactaSmart-AI is a mobile application prototype designed for working mothers to monitor breastfeeding/pumping compliance, receive reminders, access tailored lactation education, and improve breastfeeding self-efficacy.
+
+## Target Users
+- **Primary:** Working breastfeeding mothers.
+- **Support:** Admins/Health professionals (midwives, lactation consultants).
+
+## Core Modules (Mother App)
+1. **Authentication:** Login/Signup.
+2. **Profile:** Mother and baby data (work status, baby's age, etc.).
+3. **Schedule & Reminder:** Pumping/breastfeeding schedule with local notifications.
+4. **Activity Logs:** Recording nursing, pumping, or missed sessions with reasons (work, fatigue, etc.).
+5. **Barriers Log:** Tracking challenges (sore nipples, work stress, lack of space).
+6. **Self-Efficacy:** 1-4 scale questionnaire to assess breastfeeding confidence.
+7. **Rule-Based AI:** Personalized recommendations based on compliance, barriers, and efficacy scores.
+8. **Lactation Education:** Short, practical articles/tips.
+9. **Dashboard:** Daily summary, quick action buttons, and AI-driven advice.
+
+## Rule-Based AI Logic (Examples)
+- **Low compliance + "forgot":** Extra reminders + education on routine.
+- **Low compliance + "no space":** Education on pumping strategies at work.
+- **Low self-efficacy:** Motivational content + confidence-building education.
+- **Decreased supply:** Education on frequency, hydration, and rest.
+- **Physical pain:** Suggestion to consult a specialist.
+
+## Design Goals
+- Simple, professional, and supportive aesthetic.
+- Fast data entry (under 1 minute).
+- Clear visibility of schedule and compliance.

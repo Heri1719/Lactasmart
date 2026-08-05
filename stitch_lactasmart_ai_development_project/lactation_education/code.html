@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>LactaSmart AI - Education Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .glass-effect {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .category-card:active {
+            transform: scale(0.95);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#006a63",
+                        "on-background": "#071e27",
+                        "surface-container-highest": "#cfe6f2",
+                        "surface-dim": "#c7dde9",
+                        "on-primary-fixed": "#00201d",
+                        "inverse-surface": "#1e333c",
+                        "outline": "#6d7a77",
+                        "surface-container": "#dbf1fe",
+                        "tertiary-fixed": "#ebdcff",
+                        "on-tertiary-fixed": "#270058",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#dff4ff",
+                        "surface-bright": "#f3faff",
+                        "surface-container-high": "#d5ecf8",
+                        "secondary-container": "#fd6c9c",
+                        "on-surface": "#071e27",
+                        "inverse-primary": "#71d7cd",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#3f001b",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#cfe6f2",
+                        "tertiary-fixed-dim": "#d4bbff",
+                        "secondary-fixed-dim": "#ffb1c5",
+                        "tertiary": "#6d4ea2",
+                        "secondary-fixed": "#ffd9e1",
+                        "on-secondary-fixed-variant": "#8b0e45",
+                        "surface": "#f3faff",
+                        "surface-tint": "#006a63",
+                        "error": "#ba1a1a",
+                        "secondary": "#ab2c5d",
+                        "on-surface-variant": "#3d4947",
+                        "tertiary-container": "#b796f1",
+                        "on-tertiary-fixed-variant": "#543589",
+                        "primary-container": "#4db6ac",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "primary-fixed-dim": "#71d7cd",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#8ef4e9",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#6e0034",
+                        "on-tertiary-container": "#49297d",
+                        "on-primary-fixed-variant": "#00504a",
+                        "on-primary-container": "#00433f",
+                        "outline-variant": "#bdc9c6",
+                        "surface-container-low": "#e6f6ff",
+                        "background": "#f3faff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "container-padding": "20px",
+                        "gutter": "12px",
+                        "2xl": "48px",
+                        "base": "4px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Work Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-sm": ["Work Sans"],
+                        "label-md": ["Work Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Work Sans"],
+                        "body-md": ["Work Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "label-sm": ["10px", {"lineHeight": "14px", "fontWeight": "500"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-primary/20">
+<img alt="Mother's Profile" data-alt="A close-up, high-quality portrait of a professional woman with a warm, nurturing expression. She is in a brightly lit, modern home office setting with soft-focus indoor plants in the background. The aesthetic is clean and minimalist, following the light mode palette of soft creams and teals, conveying a sense of competent calm and modern motherhood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtZL7zrwhuYxca0CqOJp5v-FkisxnaNbdcxdwvbefSqH5ZXSyi23Hmihgm-gIXQp7gAYCe2-Pv-R0djdydjbvCZR37yycsvYD0aOgO1Lg3AlnLxk2IETbA0BwetCGkWxBeb_yP1HNAvrwUX-RcJIc9JkAj7Cm89K3IC3dEExTxQNsT2uvXSjkHKzFeRacLfxB5prWO5Lbe5wPAsFDhei0pEQ4VMW3mvZENNuPyyfg6ZIMo8NMCkl2FW4U5oiEasmjuMMZLKtDOFjHA"/>
+</div>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">LactaSmart AI</h1>
+</div>
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-opacity active:scale-95" data-icon="notifications">notifications</button>
+</header>
+<main class="pt-20 px-container-padding max-w-4xl mx-auto">
+<!-- Search Bar -->
+<section class="mb-lg">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-12 pl-12 pr-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-body-md transition-all placeholder:text-outline-variant" placeholder="Search for guidance, tips, or rights..." type="text"/>
+</div>
+</section>
+<!-- Featured Article -->
+<section class="mb-xl">
+<div class="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-2xl overflow-hidden shadow-[0px_4px_12px_rgba(77,182,172,0.08)] group cursor-pointer">
+<img alt="Managing Breastfeeding" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A modern, high-end lifestyle photography shot of a sleek, clinical breast pump and a professional laptop on a clean white desk. The scene is illuminated by soft, natural morning light coming through a window, creating a serene and efficient atmosphere. The color palette emphasizes clean whites, soft creams, and gentle teal accents, representing the balance of professional life and motherhood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDS5LrF4oyLmaBmZJ9gMzObkThxgFLqKrGb6rel-42bmahFX2yVbNgJ9vzkS9iVsjTA5fo8wAwhx5hpVbZxurYbjUgkBUXu_DFVCCBLz-Y1s10FZc5C-htFqBenipnOf8ScWB48vdUtEoyCLmckB71kDc74V8SclTd0gHGg_2ykk99gvu_2b57O7LkSiKonPXQ9cYQGqGcHouQnUlHsDMWWubjU3bvDu0CK6MLS8aja4cto_JAH7LeD8uhgpfEImet0u_n-W0XSsl67"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent flex flex-col justify-end p-lg text-white">
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-md font-label-md mb-sm w-fit uppercase tracking-wider">Featured</span>
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg mb-base leading-tight">Managing Breastfeeding as a Working Mom</h2>
+<p class="text-body-sm opacity-90 max-w-md">Master the transition back to office life with strategic pumping schedules and advocacy tips.</p>
+</div>
+</div>
+</section>
+<!-- Categories -->
+<section class="mb-xl overflow-hidden">
+<div class="flex justify-between items-end mb-md">
+<h3 class="text-headline-md font-headline-md text-on-surface">Categories</h3>
+<button class="text-primary text-label-md font-label-md hover:underline">View All</button>
+</div>
+<div class="flex gap-gutter overflow-x-auto hide-scrollbar pb-2">
+<div class="category-card flex-shrink-0 w-28 text-center group cursor-pointer transition-all">
+<div class="w-full aspect-square bg-surface-container-high rounded-2xl flex items-center justify-center mb-sm group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="school">school</span>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant">Basics</span>
+</div>
+<div class="category-card flex-shrink-0 w-28 text-center group cursor-pointer transition-all">
+<div class="w-full aspect-square bg-surface-container-high rounded-2xl flex items-center justify-center mb-sm group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="air_purifier_gen">air_purifier_gen</span>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant">Pumping</span>
+</div>
+<div class="category-card flex-shrink-0 w-28 text-center group cursor-pointer transition-all">
+<div class="w-full aspect-square bg-surface-container-high rounded-2xl flex items-center justify-center mb-sm group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="healing">healing</span>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant">Troubleshooting</span>
+</div>
+<div class="category-card flex-shrink-0 w-28 text-center group cursor-pointer transition-all">
+<div class="w-full aspect-square bg-surface-container-high rounded-2xl flex items-center justify-center mb-sm group-hover:bg-primary-container/20 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="gavel">gavel</span>
+</div>
+<span class="text-label-md font-label-md text-on-surface-variant">Rights at Work</span>
+</div>
+</div>
+</section>
+<!-- Recommended For You (AI Section) -->
+<section class="mb-xl">
+<div class="bg-surface-container-low rounded-2xl p-md border border-outline-variant/30 relative overflow-hidden">
+<div class="flex items-center gap-2 mb-md text-primary">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1">auto_awesome</span>
+<h3 class="text-headline-md font-headline-md">Recommended for you</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<div class="flex gap-md bg-surface-container-lowest p-sm rounded-xl hover:shadow-sm transition-shadow cursor-pointer">
+<img alt="Rest &amp; Lactation" class="w-20 h-20 rounded-lg object-cover" data-alt="A tranquil, high-key image of a cozy rest corner with soft linen pillows, a warm throw blanket, and a cup of steaming tea. The lighting is diffused and calming, with a palette of warm beiges and soft teals. The image suggests rest and restoration for a new mother, maintaining a minimalist and nurturing aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCvtSZYeklSIl8E9QnpY2Qt2rQFlPMz3azhvULd6W4QUCNAZ6OzzK3YXZ3Ct7HSJ4UUqOpQInl43PTT4jeowZT-M8I9OzuZKAXTx6Zfk9910wiMTYvARLeZp9zfV-J_0Sbc4dpN-CCHc_cMx13k3DhkLBBvORMbEou_v1laRK1ZUoK-JMkloZnwGjODM0gU8naVZ5yveUsWily2E-gZbDsvUjIfXleKjbfVAxEQWF7ApW-cQJ0WJTvtABn5iNiNLiFNi1bHALtTF5sj"/>
+<div class="flex flex-col justify-center">
+<span class="text-label-sm font-label-sm text-secondary mb-1">Based on your activity</span>
+<h4 class="text-body-md font-semibold text-on-surface leading-tight mb-1">Rest &amp; Lactation: Why Sleep Matters</h4>
+<span class="text-label-sm text-outline">5 min read</span>
+</div>
+</div>
+<div class="flex gap-md bg-surface-container-lowest p-sm rounded-xl hover:shadow-sm transition-shadow cursor-pointer">
+<img alt="Gentle Postpartum Movement" class="w-20 h-20 rounded-lg object-cover" data-alt="A serene yoga setting with a rolled-up mat and a bottle of water on a light wooden floor. Soft sunlight filters through sheer curtains, creating a clean and refreshing light-mode atmosphere. The colors are muted teals and creamy whites, promoting a sense of gentle physical wellness and mental clarity for postpartum recovery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ3rRMIw8bjuu2547wyhR3bD7tN_oRA_1En1M4pT5u7pxPv4sLEoHsE_E2rnczvXGwEwmG8FfdIpS5XkGKGe1e-XKxqyI2aZ_vl9c-T79Dh78S9pfBJZxukvfm69IGpZm9VR5Pv5kZpgguRpTd6wBKHVCFiWvVTTsayyQfa0XD67Qx3MNN7e1XKb9hkImL7pgodDBpUrRjM7o4-2Br65D5AIq_65KAD1ALXkk4v1J6bRfR65kjUbs7WMj34-X4nzEpRbmQqTPq4tXi"/>
+<div class="flex flex-col justify-center">
+<span class="text-label-sm font-label-sm text-secondary mb-1">Recovery track</span>
+<h4 class="text-body-md font-semibold text-on-surface leading-tight mb-1">Gentle Movement to Boost Supply</h4>
+<span class="text-label-sm text-outline">4 min read</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Practical Articles List -->
+<section class="mb-xl">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-md">Quick Reads</h3>
+<div class="space-y-gutter">
+<article class="flex items-center gap-md bg-surface p-sm rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer">
+<img alt="Milk Supply" class="w-16 h-16 rounded-lg object-cover" data-alt="A macro shot of a single drop of milk on a pristine white surface, highlighting purity and medical-grade precision. The lighting is high-key and bright, with subtle teal reflections. The image is clean, professional, and minimal, focusing on the biological essence of breastfeeding in a nurturing way." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZM1Q0YYXWtL-vA9_DDUDobx0-92ig08Qi5CM9WsxIWo86UFBwIVKe1DRlcx09gFWazNPjkjFCoj-HMdvyry4AqGU_7uIr0a6ZhAA0xn7O-OHFcmoifjCFsLkNO4yp2un0HVjo_b1N7hqfqsg5JrpVPgCzjUwUqQiGoL9kMg68M37R5FNPuj5WIMTqTg9P1yPtCJ5CQWd_fzWyZNdVs--qTsstqW70M4PscAxZUKnOB_Bm4pMsAgLSyvr5un0iCZFLezadaNDglzhV"/>
+<div class="flex-1">
+<h4 class="text-body-md font-medium text-on-surface">5 Foods That Naturally Boost Supply</h4>
+<div class="flex items-center gap-2 text-label-sm text-outline">
+<span>Nutrition</span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> 3 min read</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</article>
+<article class="flex items-center gap-md bg-surface p-sm rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer">
+<img alt="Sore Nipples" class="w-16 h-16 rounded-lg object-cover" data-alt="A gentle, close-up image of a mother's hand holding a small infant's hand. The skin tones are warm and soft-focused. The background is a cream-colored soft knit fabric. The mood is emotionally supportive and tender, captured in a bright, modern, minimalist style that emphasizes the bond between mother and child." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqph6d3xie9tO0uYrQVXm1SxxXUIRAHkwGTR8mRPUgsV4APRL4O7pC514b7m4i482iZP4aw0k7U2JkYC3hwrzwmx7kwJLNssixV69Sg2Qm8Qxw8zcq7SFXR35KeXDt2s2FY8zvcf2GBFgHMnisE1EeNZoW_ar_bI6n-iOB5TeJkfvkFgjGUwLDBu5luLObq2huGdfTLMVVsFZjL_jzHu2gKVm20OgadD70MEykk3SGcH1a0uRcHX1mUIosg6h4iqhyih81bzqpsIFJ"/>
+<div class="flex-1">
+<h4 class="text-body-md font-medium text-on-surface">Immediate Relief for Sore Nipples</h4>
+<div class="flex items-center gap-2 text-label-sm text-outline">
+<span>Comfort</span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> 4 min read</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</article>
+<article class="flex items-center gap-md bg-surface p-sm rounded-xl border border-transparent hover:border-primary/20 transition-all cursor-pointer">
+<img alt="Workplace Rights" class="w-16 h-16 rounded-lg object-cover" data-alt="A clean, organized desk with a notebook and a professional pen. A subtle teal-tinted glass of water is in the corner. The lighting is bright and airy, representing a workplace setting that is respectful and organized. The style is professional and minimalist, suggesting workplace rights and structure for a returning mother." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ3PwJ26v4VVDjU2qQNjDouNPsjdRkQUA2p-oHJjJDlYejwGJWvr2-Y8w4y4qLGyyV-YCSixhicgSrGhob0DyWHYV_YhCOnWQl1vd0HJsCxw-iQQb453M_m7IeFch0KiXi8n_SobElNLAsVLKTdzXKo4oab-sZFpkRk5U7tZtoniJyFZ83NkShNTQEKpImowabo1sfd8TG2fGhdwHb82kKdp5af4JgVcXQtSeaTv1h64-XVZowlcJlbAYeonWHTC9vwEuK7FDsQckO"/>
+<div class="flex-1">
+<h4 class="text-body-md font-medium text-on-surface">Know Your Pumping Rights at Work</h4>
+<div class="flex items-center gap-2 text-label-sm text-outline">
+<span>Legal</span>
+<span>•</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" data-icon="schedule">schedule</span> 6 min read</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="chevron_right">chevron_right</span>
+</article>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-3 pb-safe bg-surface-container-lowest dark:bg-surface-container-low shadow-[0px_-4px_12px_rgba(77,182,172,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-primary-container/10 transition-colors px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home_health">home_health</span>
+<span class="text-label-md font-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-primary-container/10 transition-colors px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_today">calendar_today</span>
+<span class="text-label-md font-label-md">Schedule</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-primary-container/10 transition-colors px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="assignment">assignment</span>
+<span class="text-label-md font-label-md">Logs</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container/20 text-primary dark:text-primary-fixed-dim rounded-full px-4 py-1 active:scale-90 transition-all" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="auto_stories" style="font-variation-settings: 'FILL' 1">auto_stories</span>
+<span class="text-label-md font-label-md">Education</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-primary-container/10 transition-colors px-4 py-1 rounded-full" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="person">person</span>
+<span class="text-label-md font-label-md">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions and simple state handling
+        document.querySelectorAll('article, .category-card, .bg-surface-container-lowest').forEach(el => {
+            el.addEventListener('touchstart', () => {
+                el.classList.add('opacity-70');
+            });
+            el.addEventListener('touchend', () => {
+                el.classList.remove('opacity-70');
+            });
+        });
+
+        // Search bar interaction
+        const searchInput = document.querySelector('input');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.02]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.02]');
+        });
+    </script>
+</body></html>
