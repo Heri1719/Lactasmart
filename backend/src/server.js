@@ -11,13 +11,25 @@ const port = Number(process.env.PORT || 3000);
 const jwtSecret = process.env.JWT_SECRET;
 const googleWebClientId = process.env.GOOGLE_WEB_CLIENT_ID || "";
 
-if (!process.env.DATABASE_URL || !jwtSecret || jwtSecret.length < 32) {
-  throw new Error("DATABASE_URL dan JWT_SECRET minimal 32 karakter wajib diisi.");
+function missingConfig() {
+  const missing = [];
+  if (!process.env.DATABASE_URL) missing.push("DATABASE_URL");
+  if (!jwtSecret || jwtSecret.length < 32) missing.push("JWT_SECRET minimal 32 karakter");
+  if (!googleWebClientId) missing.push("GOOGLE_WEB_CLIENT_ID");
+  return missing;
 }
 
 app.use(helmet());
 app.use(cors());
 app.use(express.json({ limit: "100kb" }));
+
+app.get("/", (_req, res) => {
+  res.json({
+    app: "LactaSmart API",
+    status: "online",
+    health: "/api/health",
+  });
+});
 
 function normalizeEmail(value) {
   return String(value || "").trim().toLowerCase();
@@ -89,8 +101,25 @@ async function auth(req, res, next) {
 }
 
 app.get("/api/health", async (_req, res) => {
-  await pool.query("SELECT 1");
-  res.json({ status: "ok", database: "postgresql" });
+  const missing = missingConfig();
+  if (missing.length > 0) {
+    return res.status(500).json({
+      status: "error",
+      message: "Konfigurasi environment Vercel belum lengkap.",
+      missing,
+    });
+  }
+
+  try {
+    await pool.query("SELECT 1");
+    res.json({ status: "ok", database: "postgresql" });
+  } catch (error) {
+    res.status(500).json({
+      status: "error",
+      message: "Tidak bisa terhubung ke PostgreSQL Neon.",
+      detail: error.message,
+    });
+  }
 });
 
 app.post("/api/auth/register", async (req, res, next) => {
