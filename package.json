@@ -1,5 +1,5 @@
 {
-  "name": "lactasmart-vercel-api",
+  "name": "lactasmart-ai",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -15,5 +15,8 @@
     "helmet": "^8.1.0",
     "jsonwebtoken": "^9.0.2",
     "pg": "^8.16.0"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

@@ -4,32 +4,80 @@ import express from "express";
 import helmet from "helmet";
 import jwt from "jsonwebtoken";
 import "dotenv/config";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { pool } from "./db.js";
+import { runMigrations } from "./migrations.js";
 
 const app = express();
 const port = Number(process.env.PORT || 3000);
 const jwtSecret = process.env.JWT_SECRET;
 const googleWebClientId = process.env.GOOGLE_WEB_CLIENT_ID || "";
+// "Hari ini" dihitung menurut jam ibu, bukan jam server database (biasanya UTC).
+const appTimezone = process.env.APP_TIMEZONE || "Asia/Jakarta";
+const here = path.dirname(fileURLToPath(import.meta.url));
+const publicDir = path.resolve(here, "../../public");
+const hasWebApp = fs.existsSync(path.join(publicDir, "index.html"));
+const apiInfo = {
+  app: "LactaSmart API",
+  status: "online",
+  health: "/api/health",
+};
+
+// Tengah malam hari ini menurut zona waktu $2.
+const startOfTodaySql = "(date_trunc('day', NOW() AT TIME ZONE $2) AT TIME ZONE $2)";
 
 function missingConfig() {
   const missing = [];
   if (!process.env.DATABASE_URL) missing.push("DATABASE_URL");
   if (!jwtSecret || jwtSecret.length < 32) missing.push("JWT_SECRET minimal 32 karakter");
-  if (!googleWebClientId) missing.push("GOOGLE_WEB_CLIENT_ID");
   return missing;
 }
 
-app.use(helmet());
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      useDefaults: true,
+      directives: {
+        "script-src": ["'self'", "https://accounts.google.com/gsi/client"],
+        "style-src": ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://accounts.google.com/gsi/style"],
+        "font-src": ["'self'", "data:", "https://fonts.gstatic.com"],
+        "frame-src": ["'self'", "https://accounts.google.com/gsi/"],
+        "connect-src": ["'self'", "https://accounts.google.com/gsi/"],
+        "img-src": ["'self'", "data:", "https://*.googleusercontent.com"],
+      },
+    },
+    // Popup login Google butuh izin ini.
+    crossOriginOpenerPolicy: { policy: "same-origin-allow-popups" },
+  }),
+);
 app.use(cors());
 app.use(express.json({ limit: "100kb" }));
 
-app.get("/", (_req, res) => {
-  res.json({
-    app: "LactaSmart API",
-    status: "online",
-    health: "/api/health",
-  });
+app.get("/api", (_req, res) => {
+  res.json(apiInfo);
 });
+
+// Nilai publik untuk aplikasi web; Client ID Google memang tampil di halaman login.
+app.get("/api/config", (_req, res) => {
+  res.json({ googleWebClientId: googleWebClientId || null, timezone: appTimezone });
+});
+
+if (hasWebApp) {
+  app.use(
+    express.static(publicDir, {
+      maxAge: "1h",
+      setHeaders(res, filePath) {
+        if (filePath.endsWith(".html")) res.setHeader("Cache-Control", "no-cache");
+      },
+    }),
+  );
+} else {
+  app.get("/", (_req, res) => {
+    res.json(apiInfo);
+  });
+}
 
 function normalizeEmail(value) {
   return String(value || "").trim().toLowerCase();
@@ -105,18 +153,18 @@ app.get("/api/health", async (_req, res) => {
   if (missing.length > 0) {
     return res.status(500).json({
       status: "error",
-      message: "Konfigurasi environment Vercel belum lengkap.",
+      message: "Konfigurasi environment server belum lengkap.",
       missing,
     });
   }
 
   try {
     await pool.query("SELECT 1");
-    res.json({ status: "ok", database: "postgresql" });
+    res.json({ status: "ok", database: "postgresql", googleLogin: Boolean(googleWebClientId) });
   } catch (error) {
     res.status(500).json({
       status: "error",
-      message: "Tidak bisa terhubung ke PostgreSQL Neon.",
+      message: "Tidak bisa terhubung ke PostgreSQL.",
       detail: error.message,
     });
   }
@@ -172,6 +220,9 @@ app.post("/api/auth/login", async (req, res, next) => {
       [email],
     );
     const user = result.rows[0];
+    if (user && !user.password_hash) {
+      return res.status(401).json({ message: "Akun ini terdaftar dengan Google. Silakan masuk dengan Google." });
+    }
     if (!user || !(await bcrypt.compare(password, user.password_hash))) {
       return res.status(401).json({ message: "Email atau password salah." });
     }
@@ -307,9 +358,9 @@ app.get("/api/activities/today", auth, async (req, res, next) => {
   try {
     const result = await pool.query(
       `SELECT * FROM activities
-       WHERE user_id = $1 AND occurred_at >= CURRENT_DATE
+       WHERE user_id = $1 AND occurred_at >= ${startOfTodaySql}
        ORDER BY occurred_at DESC`,
-      [req.userId],
+      [req.userId, appTimezone],
     );
     res.json({ activities: result.rows });
   } catch (error) {
@@ -320,8 +371,8 @@ app.get("/api/activities/today", auth, async (req, res, next) => {
 app.delete("/api/activities/today", auth, async (req, res, next) => {
   try {
     const result = await pool.query(
-      "DELETE FROM activities WHERE user_id = $1 AND occurred_at >= CURRENT_DATE",
-      [req.userId],
+      `DELETE FROM activities WHERE user_id = $1 AND occurred_at >= ${startOfTodaySql}`,
+      [req.userId, appTimezone],
     );
     res.json({ deleted: result.rowCount });
   } catch (error) {
@@ -329,15 +380,32 @@ app.delete("/api/activities/today", auth, async (req, res, next) => {
   }
 });
 
+app.use("/api", (_req, res) => {
+  res.status(404).json({ message: "Endpoint tidak ditemukan." });
+});
+
 app.use((error, _req, res, _next) => {
   console.error(error);
   res.status(error.status || 500).json({ message: error.status ? error.message : "Terjadi kesalahan pada server." });
 });
 
-if (process.env.VERCEL !== "1") {
+async function start() {
+  // Hosting seperti Hostinger tidak selalu menyediakan terminal, jadi tabel dibuat saat server menyala.
+  if (process.env.AUTO_MIGRATE !== "false" && process.env.DATABASE_URL) {
+    try {
+      await runMigrations(pool);
+      console.log("Migrasi PostgreSQL selesai.");
+    } catch (error) {
+      console.error("Migrasi PostgreSQL gagal:", error.message);
+    }
+  }
   app.listen(port, "0.0.0.0", () => {
-    console.log(`LactaSmart API berjalan di http://0.0.0.0:${port}`);
+    console.log(`LactaSmart berjalan di http://0.0.0.0:${port}`);
   });
+}
+
+if (process.env.VERCEL !== "1") {
+  start();
 }
 
 export default app;

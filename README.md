@@ -15,6 +15,45 @@ LactaSmart AI adalah prototipe aplikasi Android untuk ibu bekerja yang sedang me
 - Saran otomatis berbasis aturan sederhana dari target harian, kendala, dan rasa percaya diri.
 - Pengingat lokal memakai `AlarmManager` dan notifikasi Android.
 
+## Versi Web (lactasmart-ai.cloud)
+
+Selain APK Android, LactaSmart AI kini punya versi web di folder `public/`. Server Express yang sama menyajikan halaman web di `/` dan API di `/api`, jadi akun dan catatan dari web dan Android tersimpan di database PostgreSQL yang sama.
+
+Isi versi web:
+
+- Halaman sambutan, daftar akun, dan masuk (email-password; tombol Google muncul otomatis bila `GOOGLE_WEB_CLIENT_ID` diisi).
+- Beranda: target sesi hari ini, sesi berikutnya, saran untuk ibu, catat cepat, dan daftar catatan hari ini.
+- Jadwal harian dengan tombol pasang pengingat di Google Calendar.
+- Catat aktivitas: menyusui, pumping (dengan jumlah ASI), atau sesi terlewat beserta kendala dan rasa percaya diri 1-4.
+- Edukasi menyusui dengan pencarian dan bacaan yang disarankan sesuai catatan.
+- Profil, hapus catatan hari ini, dan keluar akun.
+
+Menjalankan versi web di komputer:
+
+```bash
+npm install
+DATABASE_URL=postgresql://localhost:55432/lactasmart JWT_SECRET=isi-rahasia-minimal-32-karakter-di-sini npm start
+```
+
+Lalu buka `http://localhost:3000`. Tabel database dibuat otomatis saat server menyala (matikan dengan `AUTO_MIGRATE=false`).
+
+### Deploy ke Hostinger
+
+1. Di hPanel, buka website `lactasmart-ai.cloud` > **Node.js** (atau **Deployments**), lalu sambungkan ke repo GitHub `Heri1719/Lactasmart`, branch `main`.
+2. Build command: `npm install`. Start command: `npm start` (entry file `backend/src/server.js`). Node.js 20 atau lebih baru.
+3. Isi environment variables:
+
+```text
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/DBNAME?sslmode=require
+JWT_SECRET=rahasia-acak-minimal-32-karakter
+GOOGLE_WEB_CLIENT_ID=opsional, Client ID Web dari Google Cloud
+APP_TIMEZONE=Asia/Jakarta
+```
+
+4. Pakai database PostgreSQL khusus LactaSmart (misalnya Neon yang sama dengan API Vercel), jangan database MaternalCare AI.
+5. Deploy ulang, lalu cek `https://lactasmart-ai.cloud/api/health`. Respons yang benar berisi `"status":"ok"`.
+6. Bila memakai login Google, tambahkan `https://lactasmart-ai.cloud` ke **Authorized JavaScript origins** pada OAuth Client ID di Google Cloud Console.
+
 ## Aturan Pengguna Baru
 
 1. Pengguna baru memilih **Buat Akun Baru** atau **Daftar dengan Google**.

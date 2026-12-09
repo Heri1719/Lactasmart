@@ -1,0 +1,13 @@
+{
+  "name": "LactaSmart AI",
+  "short_name": "LactaSmart",
+  "description": "Pendamping ibu bekerja yang menyusui: jadwal, catatan sesi, dan saran harian.",
+  "lang": "id",
+  "start_url": "/#/beranda",
+  "display": "standalone",
+  "background_color": "#f3faff",
+  "theme_color": "#006a63",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
